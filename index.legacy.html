@@ -1,0 +1,2513 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIM Kurikulum — MA Al Ikhlas Kabupaten Karawang (TA 2026/2027)</title>
+    <meta
+      name="description"
+      content="Sistem Kontrol, Evaluasi, dan Analisis Kinerja Program Kerja Bidang Kurikulum MA Al Ikhlas Kabupaten Karawang Semester Genap Tahun Ajaran 2026/2027."
+    />
+    <meta property="og:title" content="SIM Kurikulum — MA Al Ikhlas Kabupaten Karawang" />
+    <meta
+      property="og:description"
+      content="Sistem Kontrol, Evaluasi, dan Analisis Kinerja Program Kerja Bidang Kurikulum Semester Genap TA 2026/2027."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              madrasah: {
+                50: '#ECFDF5',
+                100: '#D1FAE5',
+                600: '#059669',
+                700: '#047857',
+                800: '#065F46',
+                900: '#064E3B',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      /* Custom range slider styling */
+      input[type='range'].emerald-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 6px;
+        border-radius: 9999px;
+        background: #e2e8f0;
+        outline: none;
+      }
+
+      input[type='range'].emerald-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #047857;
+        cursor: pointer;
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      input[type='range'].emerald-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+      }
+
+      input[type='range'].emerald-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #047857;
+        cursor: pointer;
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      /* Print Rules for Official Report */
+      .print-only-report {
+        display: none;
+      }
+
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 12mm 14mm;
+        }
+
+        body {
+          background: #ffffff !important;
+          color: #000000 !important;
+          font-size: 11px !important;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .print-only-report {
+          display: block !important;
+        }
+
+        table {
+          page-break-inside: auto;
+        }
+
+        tr {
+          page-break-inside: avoid;
+          page-break-after: auto;
+        }
+
+        thead {
+          display: table-header-group;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Top Bar Contract: 3 Zones (Wordmark - Nav Links - Primary Action) -->
+    <header class="no-print sticky top-0 z-30 bg-white border-b border-slate-200">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+        <!-- Zone 1: Single-line Wordmark -->
+        <button
+          type="button"
+          onclick="switchTab('dashboard')"
+          class="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded-md py-1"
+        >
+          <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              <path d="M8 7h8" />
+              <path d="M8 11h6" />
+            </svg>
+          </span>
+          <span class="text-base font-bold tracking-tight text-slate-900">Kurikulum MA Al Ikhlas</span>
+        </button>
+
+        <!-- Zone 2: 4 Single-line Nav Links -->
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-6 h-full">
+          <button
+            type="button"
+            data-tab="dashboard"
+            onclick="switchTab('dashboard')"
+            class="nav-tab h-full inline-flex items-center border-b-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            Dashboard Kinerja
+          </button>
+          <button
+            type="button"
+            data-tab="matriks"
+            onclick="switchTab('matriks')"
+            class="nav-tab h-full inline-flex items-center border-b-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            Matriks Kinerja
+          </button>
+          <button
+            type="button"
+            data-tab="jadwal"
+            onclick="switchTab('jadwal')"
+            class="nav-tab h-full inline-flex items-center border-b-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            Jadwal Bulanan
+          </button>
+          <button
+            type="button"
+            data-tab="evaluasi"
+            onclick="switchTab('evaluasi')"
+            class="nav-tab h-full inline-flex items-center border-b-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            Evaluasi &amp; Laporan
+          </button>
+        </nav>
+
+        <!-- Zone 3: 1 Primary Action -->
+        <div class="flex items-center shrink-0">
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors duration-150 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Reset ke Data Awal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Strip -->
+      <div class="md:hidden border-t border-slate-200 bg-slate-50 overflow-x-auto">
+        <div class="flex items-center px-4 gap-4 min-w-max">
+          <button
+            type="button"
+            data-tab="dashboard"
+            onclick="switchTab('dashboard')"
+            class="nav-tab-mobile py-2.5 border-b-2 text-xs font-semibold whitespace-nowrap shrink-0"
+          >
+            Dashboard Kinerja
+          </button>
+          <button
+            type="button"
+            data-tab="matriks"
+            onclick="switchTab('matriks')"
+            class="nav-tab-mobile py-2.5 border-b-2 text-xs font-semibold whitespace-nowrap shrink-0"
+          >
+            Matriks Kinerja
+          </button>
+          <button
+            type="button"
+            data-tab="jadwal"
+            onclick="switchTab('jadwal')"
+            class="nav-tab-mobile py-2.5 border-b-2 text-xs font-semibold whitespace-nowrap shrink-0"
+          >
+            Jadwal Bulanan
+          </button>
+          <button
+            type="button"
+            data-tab="evaluasi"
+            onclick="switchTab('evaluasi')"
+            class="nav-tab-mobile py-2.5 border-b-2 text-xs font-semibold whitespace-nowrap shrink-0"
+          >
+            Evaluasi &amp; Laporan
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Application Viewport -->
+    <main class="no-print flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <!-- Institutional Context Header (Unboxed Metadata Strip) -->
+      <section class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-5 border-b border-slate-200">
+        <div class="space-y-1.5">
+          <p class="text-xs font-medium text-emerald-700">
+            Bidang Kurikulum · MA Al Ikhlas Kabupaten Karawang
+          </p>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 text-balance">
+            Kontrol, Evaluasi &amp; Analisis Kinerja Program Kerja
+          </h1>
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600">
+            <span>Semester Genap TA 2026/2027 (Januari – Juni 2027)</span>
+            <span aria-hidden="true">·</span>
+            <span>Dasar: Permendikdasmen Nomor 11 Tahun 2025 tentang Pemenuhan Beban Kerja Guru</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 shrink-0">
+          <span>Kepala Madrasah: <strong class="font-semibold text-slate-900">Deden Rahmat Yusuf, S.Pd.I.</strong></span>
+          <span class="hidden sm:inline" aria-hidden="true">·</span>
+          <span>Wakasek Kurikulum: <strong class="font-semibold text-slate-900">Saanan, M.Pd.</strong></span>
+        </div>
+      </section>
+
+      <!-- TAB 1: DASHBOARD & ANALISIS KINERJA -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <!-- 4 Dynamic KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-container"></div>
+
+        <!-- 2 Interactive Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base font-semibold text-slate-900">
+                  Komparasi Capaian Ganjil, Target &amp; Realisasi Genap
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Persentase capaian per komponen program kerja (skala 0–100%)
+                </p>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-slate-600 shrink-0">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Ganjil
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-emerald-200 border border-emerald-400"></span>Target
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-emerald-700"></span>Realisasi Genap
+                </span>
+              </div>
+            </div>
+            <div class="relative flex-1 min-h-[290px]">
+              <canvas id="chartComparison"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base font-semibold text-slate-900">
+                  Distribusi Beban Kerja Bulanan
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Jumlah program aktif per bulan (Januari – Juni 2027)
+                </p>
+              </div>
+              <span id="peak-workload-label" class="text-xs font-medium text-emerald-700 tabular-nums shrink-0"></span>
+            </div>
+            <div class="relative flex-1 min-h-[290px]">
+              <canvas id="chartWorkload"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Evaluator Panel -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">
+                Analisis Otomatis &amp; Rekomendasi Tindak Lanjut
+              </h2>
+              <p class="text-xs text-slate-500">
+                Deteksi otomatis selisih target, pengawasan program dengan capaian semester ganjil &lt; 90%, dan arahan strategis
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="switchTab('matriks')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Kelola Progres Program</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="smart-evaluator-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KONTROL & TABEL MATRIKS KINERJA PER SEMESTER -->
+      <section id="tab-matriks" class="tab-panel hidden space-y-5">
+        <!-- Toolbar Filter & Search -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Segmented Status Filter -->
+            <div class="inline-flex items-center p-1 bg-slate-100 rounded-lg" role="group" aria-label="Filter Status Program">
+              <button
+                type="button"
+                data-status-filter="Semua"
+                onclick="setStatusFilter('Semua')"
+                class="status-filter-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                data-status-filter="Direncanakan"
+                onclick="setStatusFilter('Direncanakan')"
+                class="status-filter-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                Direncanakan
+              </button>
+              <button
+                type="button"
+                data-status-filter="Dalam Proses"
+                onclick="setStatusFilter('Dalam Proses')"
+                class="status-filter-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                Dalam Proses
+              </button>
+              <button
+                type="button"
+                data-status-filter="Selesai"
+                onclick="setStatusFilter('Selesai')"
+                class="status-filter-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                Selesai
+              </button>
+            </div>
+
+            <!-- Month Filter -->
+            <div class="flex items-center gap-2">
+              <label for="filter-month" class="text-xs font-medium text-slate-600 whitespace-nowrap">Bulan:</label>
+              <select
+                id="filter-month"
+                onchange="renderMatrixTable()"
+                class="text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              >
+                <option value="Semua">Semua Bulan</option>
+                <option value="Jan">Januari 2027</option>
+                <option value="Feb">Februari 2027</option>
+                <option value="Mar">Maret 2027</option>
+                <option value="Apr">April 2027</option>
+                <option value="Mei">Mei 2027</option>
+                <option value="Jun">Juni 2027</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <!-- Search Input -->
+            <div class="relative flex-1 sm:w-72">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="search-keyword"
+                type="search"
+                oninput="renderMatrixTable()"
+                placeholder="Cari program, kegiatan, atau PJ..."
+                class="w-full pl-9 pr-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+
+            <button
+              type="button"
+              onclick="openAddProgramModal()"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              <span>Tambah Program</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Performance Matrix Table -->
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1120px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600">
+                  <th class="py-3 px-4 w-12 text-center">No</th>
+                  <th class="py-3 px-4 w-72">Komponen Program &amp; Uraian</th>
+                  <th class="py-3 px-4 w-56">Target Luaran</th>
+                  <th class="py-3 px-4 w-48">Waktu &amp; PJ</th>
+                  <th class="py-3 px-3 w-20 text-right">Target</th>
+                  <th class="py-3 px-4 w-36">Realisasi Genap</th>
+                  <th class="py-3 px-3 w-20 text-right">Selisih</th>
+                  <th class="py-3 px-4 w-32">Status</th>
+                  <th class="py-3 px-4 w-48">Bukti Fisik / Tautan</th>
+                  <th class="py-3 px-4 w-32 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-table-body" class="divide-y divide-slate-200 text-xs"></tbody>
+            </table>
+          </div>
+          <div id="matrix-empty-state" class="hidden py-12 px-6 text-center space-y-3">
+            <p class="text-sm font-semibold text-slate-800">Tidak ada program kerja yang sesuai filter</p>
+            <p class="text-xs text-slate-500">Ubah kata kunci pencarian atau reset filter status dan bulan untuk menampilkan seluruh program.</p>
+            <button
+              type="button"
+              onclick="resetTableFilters()"
+              class="inline-flex items-center px-3.5 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors"
+            >
+              Tampilkan Semua Program
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MATRIKS JADWAL & BEBAN KERJA BULANAN -->
+      <section id="tab-jadwal" class="tab-panel hidden space-y-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-semibold text-slate-900">
+              Matriks Penjadwalan &amp; Beban Kerja Bulanan (Januari – Juni 2027)
+            </h2>
+            <p class="text-xs text-slate-600">
+              Klik sel bulan pada tabel di bawah untuk mengaktifkan atau menonaktifkan jadwal pelaksanaan program. Kepadatan bulanan dan grafik Dashboard diperbarui otomatis.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 shrink-0">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-700"></span>Tinggi (&ge;5)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>Sedang (3–4)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Rendah (&le;2)
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[880px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
+                  <th class="py-3.5 px-4 w-12 text-center">No</th>
+                  <th class="py-3.5 px-4">Komponen Program Kerja</th>
+                  <th class="py-3.5 px-3 w-24 text-center">Jan 2027</th>
+                  <th class="py-3.5 px-3 w-24 text-center">Feb 2027</th>
+                  <th class="py-3.5 px-3 w-24 text-center">Mar 2027</th>
+                  <th class="py-3.5 px-3 w-24 text-center">Apr 2027</th>
+                  <th class="py-3.5 px-3 w-24 text-center">Mei 2027</th>
+                  <th class="py-3.5 px-3 w-24 text-center">Jun 2027</th>
+                  <th class="py-3.5 px-4 w-28 text-right">Durasi</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-table-body" class="divide-y divide-slate-200 text-xs"></tbody>
+              <tfoot id="schedule-table-foot" class="bg-slate-50 border-t-2 border-slate-200 text-xs font-semibold"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: EVALUASI KOMPARASI GANJIL–GENAP & CETAK LAPORAN -->
+      <section id="tab-evaluasi" class="tab-panel hidden space-y-5">
+        <!-- Action Bar -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-semibold text-slate-900">
+              Evaluasi Berkelanjutan Semester Ganjil ke Semester Genap TA 2026/2027
+            </h2>
+            <p class="text-xs text-slate-600">
+              Pemantauan delta capaian antarsemester serta status tindak lanjut fokus perbaikan bidang kurikulum.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onclick="togglePrintPreview()"
+              id="btn-toggle-preview"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+            >
+              <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span id="preview-btn-text">Pratinjau Format Cetak</span>
+            </button>
+            <button
+              type="button"
+              onclick="exportToCSV()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors whitespace-nowrap shrink-0"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              <span>Export ke CSV / Excel</span>
+            </button>
+            <button
+              type="button"
+              onclick="printOfficialReport()"
+              class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect width="12" height="8" x="6" y="14" />
+              </svg>
+              <span>Cetak Laporan Resmi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div id="evaluation-interactive-view" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1040px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600">
+                  <th class="py-3 px-4 w-12 text-center">No</th>
+                  <th class="py-3 px-4 w-64">Komponen Program Kerja</th>
+                  <th class="py-3 px-3 w-28 text-right">Realisasi Ganjil</th>
+                  <th class="py-3 px-3 w-28 text-right">Target Genap</th>
+                  <th class="py-3 px-3 w-28 text-right">Realisasi Genap</th>
+                  <th class="py-3 px-3 w-28 text-right">Delta Kinerja</th>
+                  <th class="py-3 px-4 w-64">Fokus Perbaikan Semester Genap</th>
+                  <th class="py-3 px-4 w-52">Status Tindak Lanjut</th>
+                </tr>
+              </thead>
+              <tbody id="evaluation-table-body" class="divide-y divide-slate-200 text-xs"></tbody>
+              <tfoot id="evaluation-table-foot" class="bg-slate-50 border-t-2 border-slate-200 text-xs font-semibold"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- On-Screen Official Report Preview (toggled by button) -->
+        <div id="onscreen-report-preview" class="hidden bg-white border border-slate-300 rounded-xl p-8 max-w-6xl mx-auto shadow-sm space-y-6">
+          <!-- Populated dynamically with exact official Kop & Signatories -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Official Print-Friendly View (Visible ONLY when printing via @media print) -->
+    <div id="print-official-container" class="print-only-report p-2"></div>
+
+    <!-- Modal: Update Progres Program -->
+    <div
+      id="modal-update"
+      class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-update-title"
+    >
+      <div class="bg-white border border-slate-200 rounded-xl w-full max-w-lg overflow-hidden shadow-xl">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+          <div>
+            <h3 id="modal-update-title" class="text-base font-bold text-slate-900">
+              Update Progres Program Kerja
+            </h3>
+            <p id="modal-update-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <button
+            type="button"
+            onclick="closeUpdateModal()"
+            aria-label="Tutup modal"
+            class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-update-progress" onsubmit="saveProgressUpdate(event)" class="p-6 space-y-5">
+          <input type="hidden" id="edit-program-id" />
+
+          <!-- Realisasi Genap Slider + Input -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="edit-realisasi-num" class="text-xs font-semibold text-slate-700">
+                Realisasi Semester Genap (%)
+              </label>
+              <span id="edit-selisih-preview" class="text-xs font-mono tabular-nums font-semibold"></span>
+            </div>
+            <div class="flex items-center gap-4">
+              <input
+                id="edit-realisasi-range"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                oninput="syncRealisasiInputs('range')"
+                class="emerald-slider flex-1"
+              />
+              <div class="relative w-24 shrink-0">
+                <input
+                  id="edit-realisasi-num"
+                  type="number"
+                  min="0"
+                  max="100"
+                  required
+                  oninput="syncRealisasiInputs('number')"
+                  class="w-full pr-7 pl-3 py-2 text-sm font-mono tabular-nums font-semibold text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                />
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 font-mono">%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="space-y-1.5">
+            <label for="edit-status" class="block text-xs font-semibold text-slate-700">
+              Status Pelaksanaan
+            </label>
+            <select
+              id="edit-status"
+              class="w-full px-3 py-2 text-xs font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+            >
+              <option value="Direncanakan">Direncanakan</option>
+              <option value="Dalam Proses">Dalam Proses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+
+          <!-- Bukti Fisik & Link -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="edit-bukti-fisik" class="block text-xs font-semibold text-slate-700">
+                Dokumen Bukti Fisik
+              </label>
+              <input
+                id="edit-bukti-fisik"
+                type="text"
+                required
+                placeholder="Misal: SK & Jadwal KBM"
+                class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label for="edit-link-bukti" class="block text-xs font-semibold text-slate-700">
+                Tautan Dokumen (Opsional)
+              </label>
+              <input
+                id="edit-link-bukti"
+                type="url"
+                placeholder="https://drive.google.com/..."
+                class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+          </div>
+
+          <!-- Catatan Evaluasi -->
+          <div class="space-y-1.5">
+            <label for="edit-catatan" class="block text-xs font-semibold text-slate-700">
+              Catatan Evaluasi / Kendala Lapangan
+            </label>
+            <textarea
+              id="edit-catatan"
+              rows="3"
+              placeholder="Tuliskan catatan kemajuan, kendala, atau tindak lanjut spesifik..."
+              class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="closeUpdateModal()"
+              class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors"
+            >
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Tambah Program Baru -->
+    <div
+      id="modal-add"
+      class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-add-title"
+    >
+      <div class="bg-white border border-slate-200 rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4 shrink-0">
+          <div>
+            <h3 id="modal-add-title" class="text-base font-bold text-slate-900">
+              Tambah Program Kerja Kurikulum
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Tambahkan program kerja baru atau agenda insidental Semester Genap TA 2026/2027
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="closeAddProgramModal()"
+            aria-label="Tutup modal"
+            class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-add-program" onsubmit="saveNewProgram(event)" class="p-6 space-y-4 overflow-y-auto">
+          <div class="space-y-1.5">
+            <label for="add-nama" class="block text-xs font-semibold text-slate-700">
+              Nama Komponen Program Kerja
+            </label>
+            <input
+              id="add-nama"
+              type="text"
+              required
+              placeholder="Misal: Program Pendampingan Olimpiade Sains Madrasah"
+              class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="add-kegiatan" class="block text-xs font-semibold text-slate-700">
+                Uraian Kegiatan
+              </label>
+              <textarea
+                id="add-kegiatan"
+                rows="3"
+                required
+                placeholder="Rincian langkah kegiatan yang dilaksanakan..."
+                class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              ></textarea>
+            </div>
+            <div class="space-y-1.5">
+              <label for="add-luaran" class="block text-xs font-semibold text-slate-700">
+                Target Luaran
+              </label>
+              <textarea
+                id="add-luaran"
+                rows="3"
+                required
+                placeholder="Hasil terukur yang ditargetkan..."
+                class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="add-pj" class="block text-xs font-semibold text-slate-700">
+                Penanggung Jawab (PJ)
+              </label>
+              <input
+                id="add-pj"
+                type="text"
+                required
+                placeholder="Misal: Wakasek Kurikulum & Tim Pembina"
+                class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label for="add-bukti" class="block text-xs font-semibold text-slate-700">
+                Bukti Fisik yang Diharapkan
+              </label>
+              <input
+                id="add-bukti"
+                type="text"
+                required
+                placeholder="Misal: Daftar Hadir & Laporan Pembinaan"
+                class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold text-slate-700">Bulan Aktif Pelaksanaan (2027)</span>
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" name="add-months" value="Jan" class="accent-emerald-700" checked /> Jan
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" name="add-months" value="Feb" class="accent-emerald-700" /> Feb
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" name="add-months" value="Mar" class="accent-emerald-700" /> Mar
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" name="add-months" value="Apr" class="accent-emerald-700" /> Apr
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" name="add-months" value="Mei" class="accent-emerald-700" /> Mei
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" name="add-months" value="Jun" class="accent-emerald-700" /> Jun
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-1.5">
+              <label for="add-ganjil" class="block text-xs font-semibold text-slate-700">
+                Realisasi Ganjil (%)
+              </label>
+              <input
+                id="add-ganjil"
+                type="number"
+                min="0"
+                max="100"
+                value="100"
+                required
+                class="w-full px-3 py-2 text-xs font-mono tabular-nums text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label for="add-target" class="block text-xs font-semibold text-slate-700">
+                Target Genap (%)
+              </label>
+              <input
+                id="add-target"
+                type="number"
+                min="1"
+                max="100"
+                value="100"
+                required
+                class="w-full px-3 py-2 text-xs font-mono tabular-nums text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label for="add-genap" class="block text-xs font-semibold text-slate-700">
+                Realisasi Awal Genap (%)
+              </label>
+              <input
+                id="add-genap"
+                type="number"
+                min="0"
+                max="100"
+                value="0"
+                required
+                class="w-full px-3 py-2 text-xs font-mono tabular-nums text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="add-fokus" class="block text-xs font-semibold text-slate-700">
+              Fokus Perbaikan / Strategi Semester Genap
+            </label>
+            <input
+              id="add-fokus"
+              type="text"
+              required
+              placeholder="Misal: Jadwal pembinaan terstruktur dan terintegrasi kalender akademik."
+              class="w-full px-3 py-2 text-xs text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+            />
+          </div>
+
+          <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="closeAddProgramModal()"
+              class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 text-xs font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors"
+            >
+              Tambahkan Program
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Konfirmasi Reset / Hapus -->
+    <div
+      id="modal-confirm"
+      class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-confirm-title"
+    >
+      <div class="bg-white border border-slate-200 rounded-xl w-full max-w-md p-6 space-y-4 shadow-xl">
+        <div class="space-y-1.5">
+          <h3 id="modal-confirm-title" class="text-base font-bold text-slate-900">Konfirmasi</h3>
+          <p id="modal-confirm-message" class="text-xs text-slate-600 leading-relaxed"></p>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            onclick="closeConfirmModal()"
+            class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            id="modal-confirm-action"
+            class="px-4 py-2 text-xs font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div
+      id="toast-notice"
+      role="status"
+      aria-live="polite"
+      class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-medium rounded-lg shadow-lg"
+    >
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+      <span id="toast-message"></span>
+    </div>
+
+    <footer class="no-print border-t border-slate-200 bg-white mt-auto">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>MA Al Ikhlas Kabupaten Karawang · Bidang Kurikulum TA 2026/2027</span>
+        <span>Perubahan tersimpan otomatis di peramban (localStorage)</span>
+      </div>
+    </footer>
+
+    <script>
+      const STORAGE_KEY = 'ma_al_ikhlas_kurikulum_2026_2027_v1';
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'];
+      const MONTH_FULL = {
+        Jan: 'Januari 2027',
+        Feb: 'Februari 2027',
+        Mar: 'Maret 2027',
+        Apr: 'April 2027',
+        Mei: 'Mei 2027',
+        Jun: 'Juni 2027',
+      };
+
+      const INSTITUTION_META = {
+        nama: 'MA Al Ikhlas Kabupaten Karawang',
+        periode: 'Semester Genap TA 2026/2027 (Periode Januari – Juni 2027)',
+        regulasi: 'Permendikdasmen Nomor 11 Tahun 2025 tentang Pemenuhan Beban Kerja Guru',
+        kepalaMadrasah: 'Deden Rahmat Yusuf, S.Pd.I.',
+        wakasekKurikulum: 'Saanan, M.Pd.',
+      };
+
+      const DEFAULT_PROGRAMS = [
+        {
+          id: 1,
+          nama: 'Perencanaan dan Penyelarasan Kurikulum',
+          shortLabel: '1. Penyelarasan Kurikulum',
+          kegiatan:
+            'Evaluasi ketercapaian KSP semester ganjil, penyesuaian kalender akademik semester genap (mengunci jadwal supervisi dan MGMP agar tidak tergeser agenda insidental), serta analisis minggu efektif belajar kelas X, XI, dan XII.',
+          targetLuaran:
+            'Dokumen kalender akademik semester genap yang terkunci dan analisis minggu efektif terdistribusi.',
+          waktu: 'Januari 2027',
+          bulanAktif: ['Jan'],
+          pj: 'Kepala Sekolah dan Wakasek Kurikulum',
+          realisasiGanjil: 100,
+          targetGenap: 100,
+          realisasiGenap: 0,
+          status: 'Direncanakan',
+          buktiFisik: 'Dokumen KSP Revisi & Kalender Akademik',
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: 'Mengunci jadwal supervisi & MGMP dalam kalender bulanan.',
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: true,
+        },
+        {
+          id: 2,
+          nama: 'Penataan dan Pemutakhiran Beban Kerja Guru',
+          shortLabel: '2. Beban Kerja Guru',
+          kegiatan:
+            'Reviu SK pembagian tugas mengajar semester genap, penyesuaian ekuivalensi tugas tambahan sesuai Permendikdasmen Nomor 11 Tahun 2025, serta pembaruan jadwal KBM dan sinkronisasi data dengan operator.',
+          targetLuaran:
+            'SK pembagian tugas semester genap terbit dan jadwal KBM berlaku sejak hari pertama efektif belajar.',
+          waktu: 'Januari 2027',
+          bulanAktif: ['Jan'],
+          pj: 'Wakasek Kurikulum, Staf Tata Usaha Akademik, dan Operator Sekolah',
+          realisasiGanjil: 100,
+          targetGenap: 100,
+          realisasiGenap: 0,
+          status: 'Direncanakan',
+          buktiFisik: 'SK Pembagian Tugas & Jadwal KBM',
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: 'Pemutakhiran SK & sinkronisasi data operator sejak pekan ke-1.',
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: true,
+        },
+        {
+          id: 3,
+          nama: 'Pengelolaan dan Validasi Perangkat Pembelajaran',
+          shortLabel: '3. Perangkat Pembelajaran',
+          kegiatan:
+            'Pendampingan penyusunan modul ajar, alur tujuan pembelajaran, serta lokakarya penyusunan instrumen asesmen autentik untuk semester genap.',
+          targetLuaran:
+            'Seluruh guru memiliki perangkat ajar dan instrumen asesmen autentik yang tervalidasi sebelum KBM efektif.',
+          waktu: 'Januari – Februari 2027',
+          bulanAktif: ['Jan', 'Feb'],
+          pj: 'Wakasek Kurikulum dan Koordinator Rumpun Mata Pelajaran',
+          realisasiGanjil: 100,
+          targetGenap: 100,
+          realisasiGenap: 0,
+          status: 'Direncanakan',
+          buktiFisik: 'Rekap Validasi Perangkat Ajar',
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: 'Penguatan instrumen asesmen autentik & rubrik penilaian.',
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: true,
+        },
+        {
+          id: 4,
+          nama: 'Pelaksanaan Pembelajaran Intrakurikuler dan Supervisi Akademik',
+          shortLabel: '4. KBM & Supervisi',
+          kegiatan:
+            'Pemantauan keterlaksanaan KBM harian sesuai jadwal baku, pelaksanaan supervisi akademik kelas (pra-observasi, observasi, dan umpan balik), serta tindak lanjut hasil supervisi.',
+          targetLuaran:
+            'Seluruh guru tersupervisi sesuai jadwal tetap bulanan dan memperoleh catatan umpan balik tertulis.',
+          waktu: 'Januari – April 2027',
+          bulanAktif: ['Jan', 'Feb', 'Mar', 'Apr'],
+          pj: 'Kepala Sekolah dan Wakasek Kurikulum',
+          realisasiGanjil: 92,
+          targetGenap: 100,
+          realisasiGenap: 0,
+          status: 'Direncanakan',
+          buktiFisik: 'Instrumen & Laporan Supervisi Kelas',
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: 'Jadwal supervisi tetap agar tidak tergeser agenda insidental.',
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: true,
+        },
+        {
+          id: 5,
+          nama: 'Penguatan Kokurikuler Pembelajaran Berbasis Projek',
+          shortLabel: '5. Kokurikuler Projek',
+          kegiatan:
+            'Sinkronisasi modul projek lintas mata pelajaran sejak pekan pertama, pendampingan kelompok belajar siswa, dan penyelenggaraan gelar karya semester genap.',
+          targetLuaran:
+            'Terlaksananya 1 tema projek semester genap pada seluruh rombongan belajar kelas X–XII secara tepat waktu.',
+          waktu: 'Januari – Mei 2027',
+          bulanAktif: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei'],
+          pj: 'Wakasek Kurikulum dan Koordinator Pembelajaran Berbasis Projek',
+          realisasiGanjil: 85,
+          targetGenap: 100,
+          realisasiGenap: 0,
+          status: 'Direncanakan',
+          buktiFisik: 'Modul Projek & Dokumentasi Gelar Karya',
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: 'Sinkronisasi modul & jadwal kolaborasi guru lintas mapel.',
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: true,
+        },
+        {
+          id: 6,
+          nama: 'Penyelenggaraan Asesmen, Evaluasi Ketuntasan, dan Pelaporan',
+          shortLabel: '6. Asesmen & Pelaporan',
+          kegiatan:
+            'Rapat koordinasi triwulanan pemantauan ketuntasan belajar bersama Wali Kelas dan Guru BK, penyelenggaraan ASTS, ASAS, Asesmen Akhir Jenjang Kelas XII, serta pengolahan rapor kenaikan kelas dan kelulusan.',
+          targetLuaran:
+            'Seluruh peserta didik mengikuti asesmen sesuai jadwal, ketuntasan belajar terkawal, dan rapor terbit tepat waktu.',
+          waktu: 'Maret, Mei, dan Juni 2027',
+          bulanAktif: ['Mar', 'Mei', 'Jun'],
+          pj: 'Wakasek Kurikulum, Wali Kelas, Guru BK, dan Staf Tata Usaha Akademik',
+          realisasiGanjil: 96,
+          targetGenap: 100,
+          realisasiGenap: 0,
+          status: 'Direncanakan',
+          buktiFisik: 'Berita Acara Ujian, Notulen Pleno & Rapor',
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: 'Rapat triwulanan ketuntasan belajar bersama Wali Kelas & BK.',
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: true,
+        },
+        {
+          id: 7,
+          nama: 'Peningkatan Kompetensi Guru dan Digitalisasi Administrasi',
+          shortLabel: '7. Kompetensi & Digital',
+          kegiatan:
+            'Pelaksanaan jadwal tetap pertemuan MGMP internal bulanan, lokakarya pemanfaatan platform digital pembelajaran, serta diseminasi praktik baik antarguru.',
+          targetLuaran:
+            'Terlaksananya minimal 4 kali pertemuan MGMP internal terjadwal dan peningkatan pemanfaatan media ajar digital.',
+          waktu: 'Januari – Mei 2027',
+          bulanAktif: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei'],
+          pj: 'Wakasek Kurikulum dan Koordinator Pengelolaan Kinerja & Kompetensi',
+          realisasiGanjil: 88,
+          targetGenap: 100,
+          realisasiGenap: 0,
+          status: 'Direncanakan',
+          buktiFisik: 'Daftar Hadir & Notulen MGMP Internal',
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: 'Lokakarya media digital & diseminasi praktik baik terjadwal.',
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: true,
+        },
+      ];
+
+      let programs = [];
+      let currentTab = 'dashboard';
+      let activeStatusFilter = 'Semua';
+      let isPreviewOpen = false;
+      let chartComparisonInstance = null;
+      let chartWorkloadInstance = null;
+      let confirmCallback = null;
+      let toastTimer = null;
+
+      function cloneDefaultPrograms() {
+        return JSON.parse(JSON.stringify(DEFAULT_PROGRAMS));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              programs = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Gagal memuat data localStorage:', err);
+        }
+        programs = cloneDefaultPrograms();
+        saveState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(programs));
+        } catch (err) {
+          console.error('Gagal menyimpan data localStorage:', err);
+        }
+      }
+
+      function escapeHtml(text) {
+        if (text === null || text === undefined) return '';
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatMonthsLabel(bulanAktif) {
+        if (!bulanAktif || bulanAktif.length === 0) return 'Belum dijadwalkan';
+        const ordered = MONTHS.filter((m) => bulanAktif.includes(m));
+        if (ordered.length === 1) return MONTH_FULL[ordered[0]];
+        const idxList = ordered.map((m) => MONTHS.indexOf(m));
+        const isContiguous = idxList.every((val, i) => i === 0 || val === idxList[i - 1] + 1);
+        if (isContiguous) {
+          const start = MONTH_FULL[ordered[0]].replace(' 2027', '');
+          const end = MONTH_FULL[ordered[ordered.length - 1]];
+          return `${start} – ${end}`;
+        }
+        if (ordered.length === 2) {
+          return `${ordered[0]} & ${ordered[1]} 2027`;
+        }
+        const shortNames = ordered.map((m) => {
+          const full = MONTH_FULL[m].replace(' 2027', '');
+          return full;
+        });
+        return `${shortNames.slice(0, -1).join(', ')}, dan ${shortNames[shortNames.length - 1]} 2027`;
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast-notice');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.add('hidden');
+        });
+        const targetPanel = document.getElementById(`tab-${tabId}`);
+        if (targetPanel) targetPanel.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.classList.toggle('border-emerald-700', isActive);
+          btn.classList.toggle('text-emerald-800', isActive);
+          btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('border-transparent', !isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+          btn.classList.toggle('hover:text-slate-900', !isActive);
+        });
+
+        document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.classList.toggle('border-emerald-700', isActive);
+          btn.classList.toggle('text-emerald-800', isActive);
+          btn.classList.toggle('border-transparent', !isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+        });
+
+        if (tabId === 'dashboard') {
+          renderDashboard();
+        } else if (tabId === 'matriks') {
+          renderMatrixTable();
+        } else if (tabId === 'jadwal') {
+          renderScheduleTable();
+        } else if (tabId === 'evaluasi') {
+          renderEvaluationTable();
+        }
+      }
+
+      function getStatusDisplay(status) {
+        if (status === 'Selesai') {
+          return {
+            bg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+            icon: '<svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+          };
+        }
+        if (status === 'Dalam Proses') {
+          return {
+            bg: 'bg-amber-50 text-amber-800 border-amber-200',
+            icon: '<svg class="w-3.5 h-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+          };
+        }
+        return {
+          bg: 'bg-slate-100 text-slate-700 border-slate-200',
+          icon: '<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+        };
+      }
+
+      function calculateSummaryStats() {
+        const total = programs.length;
+        const avgGanjil = total
+          ? programs.reduce((sum, p) => sum + Number(p.realisasiGanjil || 0), 0) / total
+          : 0;
+        const avgTargetGenap = total
+          ? programs.reduce((sum, p) => sum + Number(p.targetGenap || 0), 0) / total
+          : 100;
+        const avgGenap = total
+          ? programs.reduce((sum, p) => sum + Number(p.realisasiGenap || 0), 0) / total
+          : 0;
+        const selesai = programs.filter((p) => p.status === 'Selesai').length;
+        const proses = programs.filter((p) => p.status === 'Dalam Proses').length;
+        const rencana = programs.filter((p) => p.status === 'Direncanakan').length;
+        const deltaVsGanjil = avgGenap - avgGanjil;
+
+        const monthlyCounts = {};
+        MONTHS.forEach((m) => {
+          monthlyCounts[m] = programs.filter((p) => Array.isArray(p.bulanAktif) && p.bulanAktif.includes(m)).length;
+        });
+
+        let peakMonth = 'Jan';
+        let peakCount = -1;
+        MONTHS.forEach((m) => {
+          if (monthlyCounts[m] > peakCount) {
+            peakCount = monthlyCounts[m];
+            peakMonth = m;
+          }
+        });
+
+        return {
+          total,
+          avgGanjil,
+          avgTargetGenap,
+          avgGenap,
+          selesai,
+          proses,
+          rencana,
+          deltaVsGanjil,
+          monthlyCounts,
+          peakMonth,
+          peakCount,
+        };
+      }
+
+      /* ---------------- TAB 1: DASHBOARD ---------------- */
+      function renderDashboard() {
+        const stats = calculateSummaryStats();
+        const kpiContainer = document.getElementById('kpi-container');
+
+        const deltaSign = stats.deltaVsGanjil >= 0 ? '+' : '';
+        const deltaColor =
+          stats.deltaVsGanjil >= 0 ? 'text-emerald-700' : stats.avgGenap === 0 ? 'text-slate-600' : 'text-amber-700';
+
+        kpiContainer.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Total Program Kerja</span>
+              <span class="text-xs font-medium text-slate-400">TA 2026/2027</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-slate-900 font-mono tabular-nums">${stats.total}</span>
+              <span class="text-sm font-medium text-slate-600">Program Utama</span>
+            </div>
+            <p class="text-xs text-slate-500">
+              Puncak jadwal aktif pada ${MONTH_FULL[stats.peakMonth]} (${stats.peakCount} program)
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Rata-rata Realisasi Genap</span>
+              <span class="text-xs font-mono tabular-nums font-medium text-slate-500">Target ${stats.avgTargetGenap.toFixed(0)}%</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-emerald-700 font-mono tabular-nums">${stats.avgGenap.toFixed(1)}%</span>
+              <span class="text-xs text-slate-500 font-mono tabular-nums">/ ${stats.avgTargetGenap.toFixed(0)}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-700 rounded-full transition-all duration-200" style="width: ${Math.min(100, Math.max(0, stats.avgGenap))}%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Status Pelaksanaan</span>
+              <span class="text-xs font-medium text-slate-400">Sebaran</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div>
+                <div class="text-2xl font-bold text-emerald-700 font-mono tabular-nums">${stats.selesai}</div>
+                <div class="text-[11px] font-medium text-slate-600">Selesai</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-amber-600 font-mono tabular-nums">${stats.proses}</div>
+                <div class="text-[11px] font-medium text-slate-600">Proses</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-slate-600 font-mono tabular-nums">${stats.rencana}</div>
+                <div class="text-[11px] font-medium text-slate-600">Rencana</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500">
+              ${stats.selesai === stats.total && stats.total > 0 ? 'Seluruh program selesai dilaksanakan' : `${stats.total - stats.selesai} program memerlukan pemantauan`}
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Selisih vs Semester Ganjil</span>
+              <span class="text-xs font-mono tabular-nums font-medium text-slate-500">Ganjil ${stats.avgGanjil.toFixed(1)}%</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold ${deltaColor} font-mono tabular-nums">${deltaSign}${stats.deltaVsGanjil.toFixed(1)}%</span>
+            </div>
+            <p class="text-xs text-slate-500">
+              ${stats.deltaVsGanjil >= 0 ? 'Melampaui atau menyamai capaian semester ganjil' : `Butuh +${Math.abs(stats.deltaVsGanjil).toFixed(1)}% lagi untuk menyamai semester ganjil`}
+            </p>
+          </div>
+        `;
+
+        document.getElementById('peak-workload-label').textContent =
+          `Puncak: ${MONTH_FULL[stats.peakMonth]} (${stats.peakCount} Program)`;
+
+        renderCharts(stats);
+        renderSmartEvaluator(stats);
+      }
+
+      function renderCharts(stats) {
+        const ctxComp = document.getElementById('chartComparison').getContext('2d');
+        const ctxWork = document.getElementById('chartWorkload').getContext('2d');
+
+        const labels = programs.map((p, idx) => {
+          if (p.shortLabel) return p.shortLabel;
+          return `${idx + 1}. ${p.nama.slice(0, 18)}${p.nama.length > 18 ? '…' : ''}`;
+        });
+
+        const ganjilData = programs.map((p) => Number(p.realisasiGanjil || 0));
+        const targetData = programs.map((p) => Number(p.targetGenap || 100));
+        const genapData = programs.map((p) => Number(p.realisasiGenap || 0));
+
+        if (chartComparisonInstance) {
+          chartComparisonInstance.destroy();
+        }
+
+        chartComparisonInstance = new Chart(ctxComp, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Realisasi Sem. Ganjil (%)',
+                data: ganjilData,
+                backgroundColor: '#94A3B8',
+                borderRadius: 4,
+                barPercentage: 0.78,
+                categoryPercentage: 0.72,
+              },
+              {
+                label: 'Target Sem. Genap (%)',
+                data: targetData,
+                backgroundColor: '#A7F3D0',
+                borderColor: '#34D399',
+                borderWidth: 1,
+                borderRadius: 4,
+                barPercentage: 0.78,
+                categoryPercentage: 0.72,
+              },
+              {
+                label: 'Realisasi Sem. Genap (%)',
+                data: genapData,
+                backgroundColor: '#047857',
+                borderRadius: 4,
+                barPercentage: 0.78,
+                categoryPercentage: 0.72,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                padding: 10,
+                titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: '600' },
+                bodyFont: { family: 'JetBrains Mono', size: 11 },
+                callbacks: {
+                  title: (items) => {
+                    const idx = items[0].dataIndex;
+                    return programs[idx] ? `${idx + 1}. ${programs[idx].nama}` : '';
+                  },
+                  label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y}%`,
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  font: { family: 'Plus Jakarta Sans', size: 11 },
+                  color: '#475569',
+                  maxRotation: 20,
+                  minRotation: 0,
+                },
+              },
+              y: {
+                beginAtZero: true,
+                max: 110,
+                grid: { color: '#F1F5F9' },
+                ticks: {
+                  stepSize: 20,
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  color: '#64748B',
+                  callback: (val) => (val <= 100 ? `${val}%` : ''),
+                },
+              },
+            },
+          },
+        });
+
+        const monthValues = MONTHS.map((m) => stats.monthlyCounts[m] || 0);
+
+        if (chartWorkloadInstance) {
+          chartWorkloadInstance.destroy();
+        }
+
+        chartWorkloadInstance = new Chart(ctxWork, {
+          type: 'bar',
+          data: {
+            labels: MONTHS.map((m) => `${m} '27`),
+            datasets: [
+              {
+                type: 'line',
+                label: 'Tren Kepadatan',
+                data: monthValues,
+                borderColor: '#065F46',
+                backgroundColor: '#065F46',
+                borderWidth: 2,
+                pointRadius: 4,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderColor: '#047857',
+                pointBorderWidth: 2,
+                tension: 0.25,
+                order: 1,
+              },
+              {
+                type: 'bar',
+                label: 'Jumlah Program Aktif',
+                data: monthValues,
+                backgroundColor: monthValues.map((v) =>
+                  v >= 5 ? '#047857' : v >= 3 ? '#10B981' : '#94A3B8'
+                ),
+                borderRadius: 6,
+                barPercentage: 0.55,
+                order: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                padding: 10,
+                titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: '600' },
+                bodyFont: { family: 'JetBrains Mono', size: 11 },
+                callbacks: {
+                  title: (items) => {
+                    const mKey = MONTHS[items[0].dataIndex];
+                    return MONTH_FULL[mKey] || '';
+                  },
+                  label: (ctx) => {
+                    if (ctx.dataset.type === 'line') return null;
+                    const count = ctx.parsed.y;
+                    const density = count >= 5 ? 'Tinggi' : count >= 3 ? 'Sedang' : 'Rendah';
+                    return ` Program Aktif: ${count} (Kepadatan ${density})`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  font: { family: 'Plus Jakarta Sans', size: 11, weight: '500' },
+                  color: '#475569',
+                },
+              },
+              y: {
+                beginAtZero: true,
+                suggestedMax: Math.max(7, stats.peakCount + 1),
+                grid: { color: '#F1F5F9' },
+                ticks: {
+                  stepSize: 1,
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  color: '#64748B',
+                  callback: (val) => `${val} Prog`,
+                },
+              },
+            },
+          },
+        });
+      }
+
+      function renderSmartEvaluator(stats) {
+        const container = document.getElementById('smart-evaluator-content');
+
+        // 1. Largest negative gap against Target Genap
+        const programsWithGap = programs
+          .map((p, idx) => ({
+            ...p,
+            idx: idx + 1,
+            gap: Number(p.realisasiGenap || 0) - Number(p.targetGenap || 100),
+          }))
+          .filter((p) => p.gap < 0)
+          .sort((a, b) => a.gap - b.gap);
+
+        const topGapHtml =
+          programsWithGap.length > 0
+            ? programsWithGap
+                .slice(0, 4)
+                .map(
+                  (p) => `
+                  <div class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0">
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold text-slate-800 truncate">${p.idx}. ${escapeHtml(p.nama)}</p>
+                      <p class="text-[11px] text-slate-500 mt-0.5">Realisasi ${p.realisasiGenap}% dari target ${p.targetGenap}%</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-xs font-mono tabular-nums font-semibold text-red-600">${p.gap}%</span>
+                      <button
+                        type="button"
+                        onclick="openUpdateModal(${p.id})"
+                        class="text-[11px] font-semibold text-emerald-700 hover:underline"
+                      >
+                        Update
+                      </button>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')
+            : `<p class="text-xs text-emerald-700 font-medium py-2">Seluruh program kerja telah memenuhi 100% target Semester Genap.</p>`;
+
+        // 2. Programs with Ganjil < 90% (Strict Monitoring)
+        const lowGanjilPrograms = programs
+          .map((p, idx) => ({ ...p, idx: idx + 1 }))
+          .filter((p) => Number(p.realisasiGanjil) < 90);
+
+        const watchdogHtml =
+          lowGanjilPrograms.length > 0
+            ? lowGanjilPrograms
+                .map(
+                  (p) => `
+                  <div class="py-2.5 border-b border-slate-100 last:border-b-0 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold text-slate-800">${p.idx}. ${escapeHtml(p.nama)}</span>
+                      <span class="text-xs font-mono tabular-nums font-semibold text-amber-700">Ganjil ${p.realisasiGanjil}%</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                      Fokus Genap: ${escapeHtml(p.fokusPerbaikan)}
+                    </p>
+                  </div>
+                `
+                )
+                .join('')
+            : `<p class="text-xs text-slate-600 py-2">Tidak ada program dengan capaian semester ganjil di bawah 90%.</p>`;
+
+        // 3. Automated Action Recommendation based on current average Genap
+        let stageTitle = 'Fase Persiapan & Penguncian Kalender';
+        let recommendations = [];
+        if (stats.avgGenap === 0) {
+          stageTitle = 'Fase Awal Semester (Persiapan Terjadwal)';
+          recommendations = [
+            'Prioritaskan penyelesaian Program #1 dan #2 pada pekan pertama Januari 2027 sebagai fondasi SK pembagian tugas dan kalender akademik.',
+            'Kunci jadwal supervisi akademik (#4) dan pertemuan MGMP (#7) lebih awal mengingat Januari memiliki kepadatan tertinggi (6 program aktif).',
+            'Lakukan sinkronisasi modul projek lintas mapel (#5) sejak pekan pertama agar capaian tidak kembali tertahan di bawah 90%.',
+          ];
+        } else if (stats.avgGenap < 40) {
+          stageTitle = 'Fase Pelaksanaan Awal & Validasi Perangkat';
+          recommendations = [
+            'Pastikan seluruh perangkat ajar dan instrumen asesmen autentik (#3) tervalidasi sebelum memasuki bulan Februari.',
+            'Pantau konsistensi pelaksanaan supervisi kelas (#4) dan dokumentasikan catatan umpan balik tertulis untuk setiap guru.',
+            'Catat tautan bukti fisik pada Matriks Kinerja agar audit administrasi kurikulum berjalan real-time.',
+          ];
+        } else if (stats.avgGenap < 80) {
+          stageTitle = 'Fase Akselerasi Pelaksanaan & Pengendalian Mutu';
+          recommendations = [
+            'Laksanakan rapat triwulanan ketuntasan belajar bersama Wali Kelas dan Guru BK (#6) sebelum pelaksanaan ASTS dan ASAS.',
+            'Evaluasi ketercapaian program #5 dan #7 secara khusus karena memiliki histori realisasi ganjil di bawah 90%.',
+            'Verifikasi kelengkapan bukti fisik pada program yang berstatus Dalam Proses agar dapat dituntaskan tepat waktu.',
+          ];
+        } else if (stats.avgGenap < 100) {
+          stageTitle = 'Fase Finalisasi & Verifikasi Kelengkapan Bukti';
+          recommendations = [
+            'Tuntaskan sisa selisih target pada program yang belum mencapai 100% sebelum akhir Juni 2027.',
+            'Perbarui status tindak lanjut di tab Evaluasi & Laporan serta sematkan seluruh tautan bukti fisik.',
+            'Siapkan rekapitulasi akhir untuk penandatanganan Kepala Madrasah dan Wakasek Bidang Kurikulum.',
+          ];
+        } else {
+          stageTitle = 'Target Semester Genap Tercapai Penuh (100%)';
+          recommendations = [
+            'Seluruh komponen program kerja telah mencapai 100%. Lakukan verifikasi akhir dokumen bukti fisik di Matriks Kinerja.',
+            'Ekspor data ke CSV/Excel untuk arsip digital bidang kurikulum madrasah.',
+            'Cetak Laporan Resmi sebagai pertanggungjawaban Semester Genap TA 2026/2027.',
+          ];
+        }
+
+        container.innerHTML = `
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold text-slate-900">Program dengan Gap Target Terbesar</h3>
+            <p class="text-[11px] text-slate-500">Urutan prioritas berdasarkan selisih terhadap target Semester Genap</p>
+            <div class="pt-1">${topGapHtml}</div>
+          </div>
+
+          <div class="space-y-2 lg:border-x lg:border-slate-200 lg:px-6">
+            <h3 class="text-xs font-bold text-slate-900">Pengawasan Ketat (Capaian Ganjil &lt; 90%)</h3>
+            <p class="text-[11px] text-slate-500">Program prioritas pencegahan deviasi berulang dari semester sebelumnya</p>
+            <div class="pt-1">${watchdogHtml}</div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold text-slate-900">Rekomendasi Tindak Lanjut</h3>
+            <p class="text-[11px] font-medium text-emerald-700">${stageTitle} · Rata-rata saat ini ${stats.avgGenap.toFixed(1)}%</p>
+            <ul class="pt-1 space-y-2 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
+              ${recommendations.map((rec) => `<li>${rec}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      /* ---------------- TAB 2: MATRIKS KINERJA ---------------- */
+      function setStatusFilter(status) {
+        activeStatusFilter = status;
+        document.querySelectorAll('.status-filter-btn').forEach((btn) => {
+          const isActive = btn.dataset.statusFilter === status;
+          btn.classList.toggle('bg-white', isActive);
+          btn.classList.toggle('text-slate-900', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+          btn.classList.toggle('hover:text-slate-900', !isActive);
+        });
+        renderMatrixTable();
+      }
+
+      function resetTableFilters() {
+        activeStatusFilter = 'Semua';
+        document.getElementById('filter-month').value = 'Semua';
+        document.getElementById('search-keyword').value = '';
+        setStatusFilter('Semua');
+      }
+
+      function renderMatrixTable() {
+        const monthFilter = document.getElementById('filter-month').value;
+        const keyword = document.getElementById('search-keyword').value.trim().toLowerCase();
+
+        const filtered = programs
+          .map((p, index) => ({ ...p, nomorUrut: index + 1 }))
+          .filter((p) => {
+            if (activeStatusFilter !== 'Semua' && p.status !== activeStatusFilter) return false;
+            if (monthFilter !== 'Semua' && !(p.bulanAktif || []).includes(monthFilter)) return false;
+            if (keyword) {
+              const haystack = `${p.nama} ${p.kegiatan} ${p.targetLuaran} ${p.pj} ${p.buktiFisik} ${p.waktu}`.toLowerCase();
+              if (!haystack.includes(keyword)) return false;
+            }
+            return true;
+          });
+
+        const tbody = document.getElementById('matrix-table-body');
+        const emptyState = document.getElementById('matrix-empty-state');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        tbody.innerHTML = filtered
+          .map((p) => {
+            const target = Number(p.targetGenap || 100);
+            const realisasi = Number(p.realisasiGenap || 0);
+            const selisih = realisasi - target;
+            const selisihFormatted = selisih > 0 ? `+${selisih}%` : `${selisih}%`;
+            const selisihClass =
+              selisih >= 0 ? 'text-emerald-700' : selisih <= -50 ? 'text-red-600' : 'text-amber-700';
+
+            const statusBadge = getStatusDisplay(p.status);
+            const progressBarColor =
+              realisasi >= 100 ? 'bg-emerald-700' : realisasi > 0 ? 'bg-emerald-600' : 'bg-slate-300';
+
+            const hasValidLink = p.linkBukti && /^https?:\/\//i.test(p.linkBukti.trim());
+
+            return `
+              <tr class="hover:bg-slate-50/80 transition-colors align-top">
+                <td class="py-3.5 px-4 text-center font-mono tabular-nums font-semibold text-slate-700">${p.nomorUrut}</td>
+                <td class="py-3.5 px-4 space-y-1">
+                  <div class="font-semibold text-slate-900 leading-snug">${escapeHtml(p.nama)}</div>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(p.kegiatan)}</p>
+                  ${
+                    p.catatanEvaluasi
+                      ? `<p class="text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-2 py-1 mt-1">Catatan: ${escapeHtml(p.catatanEvaluasi)}</p>`
+                      : ''
+                  }
+                </td>
+                <td class="py-3.5 px-4 text-slate-700 leading-relaxed">${escapeHtml(p.targetLuaran)}</td>
+                <td class="py-3.5 px-4 space-y-1">
+                  <div class="font-medium text-slate-800">${escapeHtml(p.waktu)}</div>
+                  <div class="text-[11px] text-slate-500 leading-relaxed">${escapeHtml(p.pj)}</div>
+                </td>
+                <td class="py-3.5 px-3 text-right font-mono tabular-nums font-medium text-slate-700">${target}%</td>
+                <td class="py-3.5 px-4">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between font-mono tabular-nums font-semibold text-slate-900">
+                      <span>${realisasi}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${progressBarColor} rounded-full transition-all duration-200" style="width: ${Math.min(100, Math.max(0, realisasi))}%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3 text-right font-mono tabular-nums font-semibold ${selisihClass}">${selisihFormatted}</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold border rounded-md whitespace-nowrap ${statusBadge.bg}">
+                    ${statusBadge.icon}
+                    <span>${escapeHtml(p.status)}</span>
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 space-y-1">
+                  <div class="text-slate-700 font-medium leading-snug">${escapeHtml(p.buktiFisik)}</div>
+                  ${
+                    hasValidLink
+                      ? `<a href="${escapeHtml(p.linkBukti)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline">
+                          <span>Buka Dokumen</span>
+                          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                        </a>`
+                      : `<span class="text-[11px] text-slate-400">Belum ada tautan</span>`
+                  }
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="inline-flex items-center justify-end gap-1.5">
+                    <button
+                      type="button"
+                      onclick="openUpdateModal(${p.id})"
+                      class="px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md hover:bg-emerald-100 transition-colors whitespace-nowrap"
+                    >
+                      Update Progres
+                    </button>
+                    ${
+                      !p.isDefault
+                        ? `<button
+                            type="button"
+                            onclick="confirmDeleteProgram(${p.id})"
+                            aria-label="Hapus program"
+                            class="p-1.5 text-slate-400 hover:text-red-600 rounded-md hover:bg-red-50 transition-colors"
+                          >
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                          </button>`
+                        : ''
+                    }
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      /* ---------------- TAB 3: JADWAL BULANAN ---------------- */
+      function renderScheduleTable() {
+        const tbody = document.getElementById('schedule-table-body');
+        const tfoot = document.getElementById('schedule-table-foot');
+
+        tbody.innerHTML = programs
+          .map((p, index) => {
+            const activeSet = new Set(p.bulanAktif || []);
+            const monthCells = MONTHS.map((m) => {
+              const active = activeSet.has(m);
+              return `
+                <td class="py-3 px-2 text-center">
+                  <button
+                    type="button"
+                    onclick="toggleScheduleMonth(${p.id}, '${m}')"
+                    aria-label="Toggle ${MONTH_FULL[m]} untuk ${escapeHtml(p.nama)}"
+                    aria-pressed="${active}"
+                    class="w-10 h-9 mx-auto rounded-lg border inline-flex items-center justify-center transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                      active
+                        ? 'bg-emerald-700 border-emerald-700 text-white hover:bg-emerald-800'
+                        : 'bg-white border-slate-200 text-slate-300 hover:border-slate-300 hover:text-slate-500'
+                    }"
+                  >
+                    ${
+                      active
+                        ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+                        : '<span class="text-xs">—</span>'
+                    }
+                  </button>
+                </td>
+              `;
+            }).join('');
+
+            return `
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-3 px-4 text-center font-mono tabular-nums font-semibold text-slate-700">${index + 1}</td>
+                <td class="py-3 px-4">
+                  <div class="font-semibold text-slate-900">${escapeHtml(p.nama)}</div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(p.waktu)}</div>
+                </td>
+                ${monthCells}
+                <td class="py-3 px-4 text-right font-mono tabular-nums font-medium text-slate-700">
+                  ${activeSet.size} Bulan
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        const stats = calculateSummaryStats();
+        const totalRowCells = MONTHS.map((m) => {
+          const count = stats.monthlyCounts[m] || 0;
+          return `<td class="py-3 px-2 text-center font-mono tabular-nums text-slate-900 text-sm">${count}</td>`;
+        }).join('');
+
+        const densityRowCells = MONTHS.map((m) => {
+          const count = stats.monthlyCounts[m] || 0;
+          let label = 'Rendah';
+          let colorClass = 'text-slate-600 bg-slate-100 border-slate-200';
+          if (count >= 5) {
+            label = 'Tinggi';
+            colorClass = 'text-emerald-800 bg-emerald-50 border-emerald-200';
+          } else if (count >= 3) {
+            label = 'Sedang';
+            colorClass = 'text-amber-800 bg-amber-50 border-amber-200';
+          }
+          return `
+            <td class="py-2.5 px-2 text-center">
+              <span class="inline-block px-2 py-0.5 text-[11px] font-semibold border rounded ${colorClass}">${label}</span>
+            </td>
+          `;
+        }).join('');
+
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-3 px-4"></td>
+            <td class="py-3 px-4 text-slate-900">Total Program Aktif per Bulan</td>
+            ${totalRowCells}
+            <td class="py-3 px-4 text-right font-mono tabular-nums text-slate-600">Max ${stats.peakCount}</td>
+          </tr>
+          <tr class="border-t border-slate-200 bg-white">
+            <td class="py-2.5 px-4"></td>
+            <td class="py-2.5 px-4 text-slate-600 font-medium">Indikator Kepadatan Kerja</td>
+            ${densityRowCells}
+            <td class="py-2.5 px-4 text-right text-[11px] text-slate-500">Puncak: ${stats.peakMonth}</td>
+          </tr>
+        `;
+      }
+
+      function toggleScheduleMonth(programId, monthKey) {
+        const prog = programs.find((p) => p.id === programId);
+        if (!prog) return;
+        const set = new Set(prog.bulanAktif || []);
+        if (set.has(monthKey)) {
+          set.delete(monthKey);
+        } else {
+          set.add(monthKey);
+        }
+        prog.bulanAktif = MONTHS.filter((m) => set.has(m));
+        prog.waktu = formatMonthsLabel(prog.bulanAktif);
+        saveState();
+        renderScheduleTable();
+        if (currentTab === 'dashboard') renderDashboard();
+        showToast(`Jadwal ${MONTH_FULL[monthKey]} diperbarui`);
+      }
+
+      /* ---------------- TAB 4: EVALUASI & LAPORAN ---------------- */
+      function renderEvaluationTable() {
+        const tbody = document.getElementById('evaluation-table-body');
+        const tfoot = document.getElementById('evaluation-table-foot');
+        const stats = calculateSummaryStats();
+
+        tbody.innerHTML = programs
+          .map((p, index) => {
+            const ganjil = Number(p.realisasiGanjil || 0);
+            const target = Number(p.targetGenap || 100);
+            const genap = Number(p.realisasiGenap || 0);
+            const delta = genap - ganjil;
+            const deltaSign = delta > 0 ? '+' : '';
+            const deltaColor = delta >= 0 ? 'text-emerald-700' : 'text-amber-700';
+
+            const tlOptions = ['Belum Ditindaklanjuti', 'Sedang Berjalan', 'Terlaksana Optimal']
+              .map(
+                (opt) =>
+                  `<option value="${opt}" ${p.statusTindakLanjut === opt ? 'selected' : ''}>${opt}</option>`
+              )
+              .join('');
+
+            return `
+              <tr class="hover:bg-slate-50/70 transition-colors align-middle">
+                <td class="py-3.5 px-4 text-center font-mono tabular-nums font-semibold text-slate-700">${index + 1}</td>
+                <td class="py-3.5 px-4">
+                  <div class="font-semibold text-slate-900">${escapeHtml(p.nama)}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(p.status)}</div>
+                </td>
+                <td class="py-3.5 px-3 text-right font-mono tabular-nums font-medium text-slate-700">${ganjil}%</td>
+                <td class="py-3.5 px-3 text-right font-mono tabular-nums font-medium text-slate-700">${target}%</td>
+                <td class="py-3.5 px-3 text-right font-mono tabular-nums font-semibold text-emerald-700">${genap}%</td>
+                <td class="py-3.5 px-3 text-right font-mono tabular-nums font-semibold ${deltaColor}">${deltaSign}${delta}%</td>
+                <td class="py-3.5 px-4 text-slate-700 leading-relaxed">${escapeHtml(p.fokusPerbaikan)}</td>
+                <td class="py-3.5 px-4">
+                  <select
+                    onchange="updateTindakLanjut(${p.id}, this.value)"
+                    aria-label="Status tindak lanjut untuk ${escapeHtml(p.nama)}"
+                    class="w-full px-2.5 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  >
+                    ${tlOptions}
+                  </select>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        const avgDeltaSign = stats.deltaVsGanjil > 0 ? '+' : '';
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-3.5 px-4"></td>
+            <td class="py-3.5 px-4 text-slate-900">Rata-rata Kinerja Keseluruhan (${stats.total} Program)</td>
+            <td class="py-3.5 px-3 text-right font-mono tabular-nums text-slate-800">${stats.avgGanjil.toFixed(1)}%</td>
+            <td class="py-3.5 px-3 text-right font-mono tabular-nums text-slate-800">${stats.avgTargetGenap.toFixed(1)}%</td>
+            <td class="py-3.5 px-3 text-right font-mono tabular-nums text-emerald-700">${stats.avgGenap.toFixed(1)}%</td>
+            <td class="py-3.5 px-3 text-right font-mono tabular-nums text-slate-800">${avgDeltaSign}${stats.deltaVsGanjil.toFixed(1)}%</td>
+            <td class="py-3.5 px-4 text-slate-500 font-normal" colspan="2">
+              ${programs.filter((p) => p.statusTindakLanjut === 'Terlaksana Optimal').length} dari ${stats.total} fokus perbaikan terlaksana optimal
+            </td>
+          </tr>
+        `;
+
+        renderOfficialReportHTML();
+      }
+
+      function updateTindakLanjut(programId, newStatus) {
+        const prog = programs.find((p) => p.id === programId);
+        if (!prog) return;
+        prog.statusTindakLanjut = newStatus;
+        saveState();
+        renderEvaluationTable();
+        showToast('Status tindak lanjut diperbarui');
+      }
+
+      function buildOfficialReportMarkup() {
+        const stats = calculateSummaryStats();
+        const deltaSign = stats.deltaVsGanjil > 0 ? '+' : '';
+        const rows = programs
+          .map((p, idx) => {
+            const selisih = Number(p.realisasiGenap || 0) - Number(p.targetGenap || 100);
+            const delta = Number(p.realisasiGenap || 0) - Number(p.realisasiGanjil || 0);
+            return `
+              <tr class="border-b border-slate-300 align-top">
+                <td class="py-2 px-2 text-center font-mono tabular-nums border-r border-slate-300">${idx + 1}</td>
+                <td class="py-2 px-2 border-r border-slate-300">
+                  <div class="font-semibold text-slate-900">${escapeHtml(p.nama)}</div>
+                  <div class="text-[10px] text-slate-600 mt-0.5">${escapeHtml(p.pj)} · (${escapeHtml(p.waktu)})</div>
+                </td>
+                <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${p.realisasiGanjil}%</td>
+                <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${p.targetGenap}%</td>
+                <td class="py-2 px-2 text-right font-mono tabular-nums font-semibold border-r border-slate-300">${p.realisasiGenap}%</td>
+                <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${selisih > 0 ? '+' : ''}${selisih}%</td>
+                <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${delta > 0 ? '+' : ''}${delta}%</td>
+                <td class="py-2 px-2 border-r border-slate-300">${escapeHtml(p.status)}</td>
+                <td class="py-2 px-2 border-r border-slate-300">
+                  <div>${escapeHtml(p.fokusPerbaikan)}</div>
+                  <div class="text-[10px] text-slate-600 mt-0.5">Tindak Lanjut: <strong>${escapeHtml(p.statusTindakLanjut)}</strong></div>
+                </td>
+                <td class="py-2 px-2">${escapeHtml(p.buktiFisik)}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="text-slate-900 space-y-4">
+            <!-- Kop Resmi Madrasah -->
+            <div class="border-b-2 border-slate-900 pb-3 text-center space-y-0.5">
+              <p class="text-xs font-semibold tracking-wide text-slate-700">YAYASAN PENDIDIKAN ISLAM AL IKHLAS</p>
+              <h2 class="text-lg font-bold tracking-tight text-slate-900">MADRASAH ALIYAH (MA) AL IKHLAS KABUPATEN KARAWANG</h2>
+              <p class="text-xs font-semibold text-slate-800">LAPORAN KONTROL, EVALUASI, DAN ANALISIS KINERJA PROGRAM KERJA BIDANG KURIKULUM</p>
+              <p class="text-[11px] text-slate-600">
+                ${INSTITUTION_META.periode} · Dasar Regulasi: ${INSTITUTION_META.regulasi}
+              </p>
+            </div>
+
+            <!-- Ringkasan Eksekutif -->
+            <div class="grid grid-cols-4 gap-3 border border-slate-300 rounded p-3 bg-slate-50 text-xs">
+              <div>
+                <div class="text-[10px] text-slate-500">Total Program Kerja</div>
+                <div class="font-bold font-mono tabular-nums text-sm">${stats.total} Program</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">Rata-rata Sem. Ganjil</div>
+                <div class="font-bold font-mono tabular-nums text-sm">${stats.avgGanjil.toFixed(1)}%</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">Rata-rata Sem. Genap</div>
+                <div class="font-bold font-mono tabular-nums text-sm">${stats.avgGenap.toFixed(1)}% (Delta ${deltaSign}${stats.deltaVsGanjil.toFixed(1)}%)</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">Status Selesai / Proses / Rencana</div>
+                <div class="font-bold font-mono tabular-nums text-sm">${stats.selesai} / ${stats.proses} / ${stats.rencana}</div>
+              </div>
+            </div>
+
+            <!-- Tabel Rekapitulasi -->
+            <table class="w-full text-left border-collapse border border-slate-300 text-[11px]">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-300 font-bold text-slate-800">
+                  <th class="py-2 px-2 w-8 text-center border-r border-slate-300">No</th>
+                  <th class="py-2 px-2 border-r border-slate-300">Komponen Program, PJ &amp; Waktu</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-300">Ganjil</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-300">Target</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-300">Genap</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-300">Selisih</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-300">Delta</th>
+                  <th class="py-2 px-2 border-r border-slate-300">Status</th>
+                  <th class="py-2 px-2 border-r border-slate-300">Fokus Perbaikan &amp; Tindak Lanjut</th>
+                  <th class="py-2 px-2">Bukti Fisik</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+              <tfoot>
+                <tr class="bg-slate-100 font-bold border-t border-slate-400">
+                  <td class="py-2 px-2 border-r border-slate-300"></td>
+                  <td class="py-2 px-2 border-r border-slate-300">Rata-rata Keseluruhan</td>
+                  <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${stats.avgGanjil.toFixed(1)}%</td>
+                  <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${stats.avgTargetGenap.toFixed(1)}%</td>
+                  <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${stats.avgGenap.toFixed(1)}%</td>
+                  <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${(stats.avgGenap - stats.avgTargetGenap).toFixed(1)}%</td>
+                  <td class="py-2 px-2 text-right font-mono tabular-nums border-r border-slate-300">${deltaSign}${stats.deltaVsGanjil.toFixed(1)}%</td>
+                  <td class="py-2 px-2" colspan="3"></td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <!-- Blok Tanda Tangan Resmi -->
+            <div class="grid grid-cols-2 gap-8 pt-6 text-xs break-inside-avoid">
+              <div class="pl-8 space-y-16">
+                <div>
+                  <p>Mengetahui,</p>
+                  <p class="font-semibold">Kepala Madrasah Aliyah Al Ikhlas</p>
+                </div>
+                <div>
+                  <p class="font-bold underline">${INSTITUTION_META.kepalaMadrasah}</p>
+                </div>
+              </div>
+              <div class="pl-20 space-y-16">
+                <div>
+                  <p>Karawang, Juni 2027</p>
+                  <p class="font-semibold">Wakasek Bidang Kurikulum</p>
+                </div>
+                <div>
+                  <p class="font-bold underline">${INSTITUTION_META.wakasekKurikulum}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderOfficialReportHTML() {
+        const html = buildOfficialReportMarkup();
+        document.getElementById('print-official-container').innerHTML = html;
+        document.getElementById('onscreen-report-preview').innerHTML = html;
+      }
+
+      function togglePrintPreview() {
+        isPreviewOpen = !isPreviewOpen;
+        const previewEl = document.getElementById('onscreen-report-preview');
+        const interactiveEl = document.getElementById('evaluation-interactive-view');
+        const btnText = document.getElementById('preview-btn-text');
+
+        if (isPreviewOpen) {
+          renderOfficialReportHTML();
+          previewEl.classList.remove('hidden');
+          interactiveEl.classList.add('hidden');
+          btnText.textContent = 'Kembali ke Tabel Interaktif';
+        } else {
+          previewEl.classList.add('hidden');
+          interactiveEl.classList.remove('hidden');
+          btnText.textContent = 'Pratinjau Format Cetak';
+        }
+      }
+
+      function printOfficialReport() {
+        renderOfficialReportHTML();
+        window.print();
+      }
+
+      function exportToCSV() {
+        const headers = [
+          'No',
+          'Komponen Program',
+          'Uraian Kegiatan',
+          'Target Luaran',
+          'Waktu Pelaksanaan',
+          'Bulan Aktif',
+          'Penanggung Jawab',
+          'Realisasi Ganjil (%)',
+          'Target Genap (%)',
+          'Realisasi Genap (%)',
+          'Selisih Target (%)',
+          'Delta Ganjil-Genap (%)',
+          'Status',
+          'Bukti Fisik',
+          'Tautan Dokumen',
+          'Fokus Perbaikan Genap',
+          'Status Tindak Lanjut',
+          'Catatan Evaluasi',
+        ];
+
+        const csvEscape = (val) => {
+          const str = String(val === null || val === undefined ? '' : val).replace(/"/g, '""');
+          return `"${str}"`;
+        };
+
+        const rows = programs.map((p, idx) => {
+          const selisih = Number(p.realisasiGenap || 0) - Number(p.targetGenap || 100);
+          const delta = Number(p.realisasiGenap || 0) - Number(p.realisasiGanjil || 0);
+          return [
+            idx + 1,
+            p.nama,
+            p.kegiatan,
+            p.targetLuaran,
+            p.waktu,
+            (p.bulanAktif || []).join(', '),
+            p.pj,
+            p.realisasiGanjil,
+            p.targetGenap,
+            p.realisasiGenap,
+            selisih,
+            delta,
+            p.status,
+            p.buktiFisik,
+            p.linkBukti || '',
+            p.fokusPerbaikan,
+            p.statusTindakLanjut,
+            p.catatanEvaluasi || '',
+          ]
+            .map(csvEscape)
+            .join(',');
+        });
+
+        const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Evaluasi_Kurikulum_MA_Al_Ikhlas_Genap_2026_2027.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Data berhasil diekspor ke CSV');
+      }
+
+      /* ---------------- MODALS ---------------- */
+      function openUpdateModal(programId) {
+        const prog = programs.find((p) => p.id === programId);
+        if (!prog) return;
+
+        document.getElementById('edit-program-id').value = prog.id;
+        document.getElementById('modal-update-subtitle').textContent = prog.nama;
+        document.getElementById('edit-realisasi-range').value = prog.realisasiGenap;
+        document.getElementById('edit-realisasi-num').value = prog.realisasiGenap;
+        document.getElementById('edit-status').value = prog.status;
+        document.getElementById('edit-bukti-fisik').value = prog.buktiFisik || '';
+        document.getElementById('edit-link-bukti').value = prog.linkBukti || '';
+        document.getElementById('edit-catatan').value = prog.catatanEvaluasi || '';
+
+        updateSelisihPreview(prog.realisasiGenap, prog.targetGenap);
+
+        const modal = document.getElementById('modal-update');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeUpdateModal() {
+        const modal = document.getElementById('modal-update');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function syncRealisasiInputs(source) {
+        const rangeEl = document.getElementById('edit-realisasi-range');
+        const numEl = document.getElementById('edit-realisasi-num');
+        let val = source === 'range' ? Number(rangeEl.value) : Number(numEl.value);
+        if (Number.isNaN(val)) val = 0;
+        val = Math.max(0, Math.min(100, val));
+
+        rangeEl.value = val;
+        if (source === 'range') numEl.value = val;
+
+        const id = Number(document.getElementById('edit-program-id').value);
+        const prog = programs.find((p) => p.id === id);
+        const target = prog ? Number(prog.targetGenap || 100) : 100;
+        updateSelisihPreview(val, target);
+
+        const statusEl = document.getElementById('edit-status');
+        if (val === 100) {
+          statusEl.value = 'Selesai';
+        } else if (val > 0) {
+          statusEl.value = 'Dalam Proses';
+        } else {
+          statusEl.value = 'Direncanakan';
+        }
+      }
+
+      function updateSelisihPreview(realisasi, target) {
+        const previewEl = document.getElementById('edit-selisih-preview');
+        const selisih = Number(realisasi) - Number(target);
+        previewEl.textContent = `Selisih: ${selisih > 0 ? '+' : ''}${selisih}%`;
+        previewEl.className = `text-xs font-mono tabular-nums font-semibold ${
+          selisih >= 0 ? 'text-emerald-700' : selisih <= -50 ? 'text-red-600' : 'text-amber-700'
+        }`;
+      }
+
+      function saveProgressUpdate(event) {
+        event.preventDefault();
+        const id = Number(document.getElementById('edit-program-id').value);
+        const prog = programs.find((p) => p.id === id);
+        if (!prog) return;
+
+        let realisasi = Number(document.getElementById('edit-realisasi-num').value);
+        realisasi = Math.max(0, Math.min(100, Number.isNaN(realisasi) ? 0 : realisasi));
+
+        prog.realisasiGenap = realisasi;
+        prog.status = document.getElementById('edit-status').value;
+        prog.buktiFisik = document.getElementById('edit-bukti-fisik').value.trim();
+        prog.linkBukti = document.getElementById('edit-link-bukti').value.trim();
+        prog.catatanEvaluasi = document.getElementById('edit-catatan').value.trim();
+
+        saveState();
+        closeUpdateModal();
+        renderAllViews();
+        showToast('Progres program kerja berhasil disimpan');
+      }
+
+      function openAddProgramModal() {
+        document.getElementById('form-add-program').reset();
+        const modal = document.getElementById('modal-add');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeAddProgramModal() {
+        const modal = document.getElementById('modal-add');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function saveNewProgram(event) {
+        event.preventDefault();
+        const selectedMonths = Array.from(
+          document.querySelectorAll('input[name="add-months"]:checked')
+        ).map((cb) => cb.value);
+
+        const realisasiGenap = Math.max(0, Math.min(100, Number(document.getElementById('add-genap').value) || 0));
+        const targetGenap = Math.max(1, Math.min(100, Number(document.getElementById('add-target').value) || 100));
+        const realisasiGanjil = Math.max(0, Math.min(100, Number(document.getElementById('add-ganjil').value) || 0));
+
+        const nama = document.getElementById('add-nama').value.trim();
+        const nextId = programs.reduce((max, p) => Math.max(max, p.id), 0) + 1;
+
+        let status = 'Direncanakan';
+        if (realisasiGenap >= targetGenap) status = 'Selesai';
+        else if (realisasiGenap > 0) status = 'Dalam Proses';
+
+        programs.push({
+          id: nextId,
+          nama,
+          shortLabel: `${programs.length + 1}. ${nama.slice(0, 18)}${nama.length > 18 ? '…' : ''}`,
+          kegiatan: document.getElementById('add-kegiatan').value.trim(),
+          targetLuaran: document.getElementById('add-luaran').value.trim(),
+          waktu: formatMonthsLabel(selectedMonths),
+          bulanAktif: selectedMonths,
+          pj: document.getElementById('add-pj').value.trim(),
+          realisasiGanjil,
+          targetGenap,
+          realisasiGenap,
+          status,
+          buktiFisik: document.getElementById('add-bukti').value.trim(),
+          linkBukti: '',
+          catatanEvaluasi: '',
+          fokusPerbaikan: document.getElementById('add-fokus').value.trim(),
+          statusTindakLanjut: 'Belum Ditindaklanjuti',
+          isDefault: false,
+        });
+
+        saveState();
+        closeAddProgramModal();
+        renderAllViews();
+        showToast('Program kerja baru berhasil ditambahkan');
+      }
+
+      function openResetModal() {
+        document.getElementById('modal-confirm-title').textContent = 'Reset ke Data Awal';
+        document.getElementById('modal-confirm-message').textContent =
+          'Seluruh perubahan progres, jadwal bulanan, program tambahan, dan tautan bukti fisik yang tersimpan akan dikembalikan ke 7 program kerja awal MA Al Ikhlas Kabupaten Karawang. Lanjutkan?';
+        const btn = document.getElementById('modal-confirm-action');
+        btn.textContent = 'Ya, Reset Data';
+        confirmCallback = () => {
+          programs = cloneDefaultPrograms();
+          saveState();
+          resetTableFilters();
+          renderAllViews();
+          showToast('Data dikembalikan ke pengaturan awal');
+        };
+        const modal = document.getElementById('modal-confirm');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function confirmDeleteProgram(programId) {
+        const prog = programs.find((p) => p.id === programId);
+        if (!prog) return;
+        document.getElementById('modal-confirm-title').textContent = 'Hapus Program Kerja';
+        document.getElementById('modal-confirm-message').textContent =
+          `Program "${prog.nama}" akan dihapus dari daftar evaluasi kurikulum. Tindakan ini tidak dapat dibatalkan.`;
+        const btn = document.getElementById('modal-confirm-action');
+        btn.textContent = 'Hapus Program';
+        confirmCallback = () => {
+          programs = programs.filter((p) => p.id !== programId);
+          saveState();
+          renderAllViews();
+          showToast('Program kerja dihapus');
+        };
+        const modal = document.getElementById('modal-confirm');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        const modal = document.getElementById('modal-confirm');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      document.getElementById('modal-confirm-action').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') {
+          confirmCallback();
+        }
+        closeConfirmModal();
+      });
+
+      function renderAllViews() {
+        renderDashboard();
+        renderMatrixTable();
+        renderScheduleTable();
+        renderEvaluationTable();
+      }
+
+      // Close modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeUpdateModal();
+          closeAddProgramModal();
+          closeConfirmModal();
+        }
+      });
+
+      // Initialize application
+      document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        setStatusFilter('Semua');
+        switchTab('dashboard');
+        renderAllViews();
+      });
+    </script>
+  </body>
+</html>

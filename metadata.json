@@ -1,0 +1,6 @@
+{
+  "name": "SIM Kurikulum MA Al Ikhlas Karawang",
+  "description": "Sistem Kontrol, Evaluasi, dan Analisis Kinerja Program Kerja Bidang Kurikulum MA Al Ikhlas Kabupaten Karawang Semester Genap TA 2026/2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

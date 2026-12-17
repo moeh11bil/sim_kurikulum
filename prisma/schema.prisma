@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  KURIKULUM
+  KEPALA_MADRASAH
+}
+
+enum VerificationStatus {
+  DRAFT
+  SUBMITTED
+  VERIFIED
+}
+
+model TahunAjaran {
+  id          Int      @id @default(autoincrement())
+  tahunAjaran String   @unique @db.VarChar(20)
+  label       String   @db.VarChar(255)
+  isActive    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  programs     ProgramKerja[]
+  verifications ReportVerification[]
+  settings     SchoolSetting[]
+
+  @@map("tahun_ajaran")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  username  String    @unique @db.VarChar(50)
+  password  String    @db.VarChar(255)
+  name      String    @db.VarChar(100)
+  role      Role
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  sessions  Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @db.VarChar(100)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@map("sessions")
+}
+
+model ProgramKerja {
+  id                 Int      @id @default(autoincrement())
+  urutan             Int      @default(0)
+  nama               String   @db.VarChar(255)
+  shortLabel         String   @db.VarChar(100)
+  kegiatan           String   @db.Text
+  targetLuaran       String   @db.Text
+  waktu              String   @db.VarChar(255)
+  bulanAktif         Json
+  pj                 String   @db.VarChar(255)
+  realisasiGanjil    Int      @default(0)
+  targetGenap        Int      @default(100)
+  realisasiGenap     Int      @default(0)
+  status             String   @db.VarChar(30)
+  buktiFisik         String   @db.VarChar(255)
+  linkBukti          String   @default("") @db.VarChar(500)
+  catatanEvaluasi    String   @default("") @db.Text
+  fokusPerbaikan     String   @db.Text
+  statusTindakLanjut String   @default("Belum Ditindaklanjuti") @db.VarChar(50)
+  isDefault          Boolean  @default(false)
+  tahunAjaranId      Int
+  tahunAjaran        TahunAjaran  @relation(fields: [tahunAjaranId], references: [id], onDelete: Cascade)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([tahunAjaranId, urutan])
+
+  @@map("program_kerja")
+}
+
+model ReportVerification {
+  id          Int                @id @default(autoincrement())
+  status      VerificationStatus @default(DRAFT)
+  isVerified  Boolean            @default(false)
+  requestedBy String             @default("") @db.VarChar(100)
+  requestedAt DateTime?
+  verifiedBy  String             @default("") @db.VarChar(100)
+  verifiedAt  DateTime?
+  note        String             @default("") @db.Text
+  tahunAjaranId Int              @unique
+  tahunAjaran   TahunAjaran      @relation(fields: [tahunAjaranId], references: [id], onDelete: Cascade)
+  updatedAt   DateTime           @updatedAt
+
+  @@map("report_verification")
+}
+
+model SchoolSetting {
+  id                 Int      @id @default(autoincrement())
+  namaMadrasah       String   @default("MA Al Ikhlas Kabupaten Karawang") @db.VarChar(255)
+  periode            String   @default("Semester Genap TA 2026/2027 (Periode Januari – Juni 2027)") @db.VarChar(255)
+  regulasi           String   @default("Permendikdasmen Nomor 11 Tahun 2025 tentang Pemenuhan Beban Kerja Guru") @db.VarChar(500)
+  kepalaMadrasah     String   @default("Deden Rahmat Yusuf, S.Pd.I.") @db.VarChar(150)
+  nipKepalaMadrasah  String   @default("") @db.VarChar(50)
+  wakasekKurikulum   String   @default("Saanan, M.Pd.") @db.VarChar(150)
+  nipWakasekKurikulum String  @default("") @db.VarChar(50)
+  tahunAjaranId      Int              @unique
+  tahunAjaran        TahunAjaran      @relation(fields: [tahunAjaranId], references: [id], onDelete: Cascade)
+  updatedAt          DateTime @updatedAt
+
+  @@map("school_settings")
+}

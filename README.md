@@ -31,7 +31,7 @@ Aplikasi **Sistem Kontrol, Evaluasi, dan Analisis Kinerja Program Kerja Bidang K
 3. Buat database di MariaDB (jika belum ada):
 
    ```sql
-   CREATE DATABASE sim_kurikulum_ma_al_ikhlas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE sim_kurikulum CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
 4. Generate Prisma Client dan push schema:

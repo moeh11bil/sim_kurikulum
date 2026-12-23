@@ -1,4 +1,4 @@
-# SIM Kurikulum — MA Al Ikhlas Kabupaten Karawang
+# SIM Kurikulum
 
 Aplikasi **Sistem Kontrol, Evaluasi, dan Analisis Kinerja Program Kerja Bidang Kurikulum** (Semester Genap TA 2026/2027).
 
@@ -25,7 +25,7 @@ Aplikasi **Sistem Kontrol, Evaluasi, dan Analisis Kinerja Program Kerja Bidang K
 2. Salin/atur environment database di `.env`:
 
    ```env
-   DATABASE_URL="mysql://root:123@localhost:3306/sim_kurikulum_ma_al_ikhlas"
+   DATABASE_URL="mysql://[Username]:[Password]@localhost:3306/sim_kurikulum"
    ```
 
 3. Buat database di MariaDB (jika belum ada):
